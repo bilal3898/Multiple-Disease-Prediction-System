@@ -1,0 +1,259 @@
+/* ======================
+   TAILWIND BASE
+====================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ======================
+   GLOBAL STYLES
+====================== */
+html,
+body {
+  scroll-behavior: smooth;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #1f2937;
+}
+
+#root {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+
+/* ======================
+   CUSTOM COMPONENT STYLES
+====================== */
+
+/* Glassmorphism Card */
+.glass-card {
+  @apply bg-white/80 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl;
+}
+
+/* Primary Button */
+.btn-primary {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold
+         hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  @apply bg-white/80 backdrop-blur-md border border-gray-300 text-gray-700
+         px-6 py-3 rounded-xl font-medium hover:bg-white/90 transition-all shadow-md;
+}
+
+/* Input Field */
+.input-field {
+  @apply rounded-xl border border-gray-300 px-4 py-3 bg-white/70 backdrop-blur-sm
+         focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent;
+}
+
+/* Section Heading */
+.section-heading {
+  @apply text-4xl font-bold text-white mb-6;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Sub Text */
+.sub-text {
+  @apply text-gray-100 text-lg;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+
+/* ======================
+   RESULT STYLES
+====================== */
+
+.result-positive {
+  @apply bg-red-50 border-2 border-red-300 text-red-700 rounded-xl p-6 shadow-lg;
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+}
+
+.result-negative {
+  @apply bg-green-50 border-2 border-green-300 text-green-700 rounded-xl p-6 shadow-lg;
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+}
+
+.result-medium {
+  @apply bg-yellow-50 border-2 border-yellow-300 text-yellow-700 rounded-xl p-6 shadow-lg;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+
+/* ======================
+   NAVIGATION STYLES
+====================== */
+
+.nav-gradient {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.nav-link {
+  @apply text-gray-700 hover:text-purple-600 font-medium transition-colors duration-200;
+}
+
+.nav-link.active {
+  @apply text-purple-600 font-semibold;
+}
+
+
+/* ======================
+   FOOTER STYLES
+====================== */
+
+.footer-gradient {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-text {
+  @apply text-gray-300;
+}
+
+.footer-link {
+  @apply text-gray-400 hover:text-white transition-colors duration-200;
+}
+
+
+/* ======================
+   HERO SECTION STYLES
+====================== */
+
+.hero-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ======================
+   CARD STYLES
+====================== */
+
+.disease-card {
+  @apply bg-white/80 backdrop-blur-lg rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300
+         border border-white/20 hover:border-purple-300 transform hover:-translate-y-2;
+}
+
+.disease-card:hover {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.8) 100%);
+}
+
+.disease-icon {
+  @apply w-16 h-16 rounded-full flex items-center justify-center mb-4;
+}
+
+.disease-icon.heart {
+  @apply bg-red-100 text-red-600;
+}
+
+.disease-icon.diabetes {
+  @apply bg-blue-100 text-blue-600;
+}
+
+.disease-icon.kidney {
+  @apply bg-green-100 text-green-600;
+}
+
+.disease-icon.liver {
+  @apply bg-yellow-100 text-yellow-600;
+}
+
+.disease-icon.stroke {
+  @apply bg-purple-100 text-purple-600;
+}
+
+
+/* ======================
+   ANIMATIONS
+====================== */
+
+/* Fade In */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide In */
+.slide-in {
+  animation: slideIn 0.8s ease-out forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Pulse Animation */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+
+/* ======================
+   SCROLLBAR
+====================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
