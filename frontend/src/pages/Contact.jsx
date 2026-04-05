@@ -192,9 +192,9 @@ const Contact = () => {
                     <div>
                       <h3 className="font-semibold text-gray-800 mb-1">Office</h3>
                       <p className="text-gray-600">
-                        123 Medical Center Drive<br />
-                        Healthcare City, HC 12345<br />
-                        United States
+                        Knowledge Park III />
+                        Greater Noida 201310<br />
+                        India
                       </p>
                     </div>
                   </div>
@@ -242,7 +242,7 @@ const Contact = () => {
                     className="flex items-center gap-3 p-3 bg-pink-50 rounded-lg hover:bg-pink-100 transition-colors"
                   >
                     <div className="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center">
-                      <span className="text-white text-sm font-bold">ig</span>
+                      <span className="text-white text-sm font-bold">in</span>
                     </div>
                     <div>
                       <p className="font-medium text-gray-800">Instagram</p>

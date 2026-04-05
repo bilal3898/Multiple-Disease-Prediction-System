@@ -88,10 +88,26 @@ def predict_diabetes(data) -> dict:
 def predict_kidney(data) -> dict:
     # Only encode categorical fields that exist in the schema
     categorical_fields = ['rbc', 'pc', 'pcc', 'ba', 'pcv', 'wc', 'rc', 'htn', 'dm', 'cad', 'appet', 'pe', 'ane', 'classification']
-    encoded = [
-        kidney_encoders[col].transform([getattr(data, col)])[0]
-        for col in categorical_fields
-    ]
+    
+    try:
+        encoded = []
+        for col in categorical_fields:
+            value = getattr(data, col)
+            try:
+                # Handle unseen labels by using a default value
+                if value in kidney_encoders[col].classes_:
+                    encoded_val = kidney_encoders[col].transform([value])[0]
+                else:
+                    # For unseen labels, use the most common class or 0
+                    encoded_val = 0
+                    print(f"⚠️ Kidney: Unseen label '{value}' for field '{col}', using default")
+                encoded.append(encoded_val)
+            except Exception as e:
+                print(f"⚠️ Kidney: Error encoding {col}={value}: {e}")
+                encoded.append(0)  # Default value
+    except Exception as e:
+        print(f"Error encoding kidney categorical fields: {e}")
+        raise ValueError(f"Missing or invalid categorical field: {str(e)}")
 
     numeric = [
         data.age, data.bp, data.sg, data.al, data.su,
@@ -100,11 +116,14 @@ def predict_kidney(data) -> dict:
         # Note: pcv, wc, rc are now strings and handled in encoding
     ]
 
-    input_data = np.array([numeric + encoded])
-
-    scaled = kidney_scaler.transform(input_data)
-    pred = kidney_model.predict(scaled)[0]
-    prob = kidney_model.predict_proba(scaled)[0][1]
+    try:
+        input_data = np.array([numeric + encoded])
+        scaled = kidney_scaler.transform(input_data)
+        pred = kidney_model.predict(scaled)[0]
+        prob = kidney_model.predict_proba(scaled)[0][1]
+    except Exception as e:
+        print(f"Error in kidney prediction: {e}")
+        raise ValueError(f"Kidney prediction failed: {str(e)}")
 
     return {
         "disease": "Chronic Kidney Disease",

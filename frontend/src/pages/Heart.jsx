@@ -12,81 +12,93 @@ const heartFields = [
     label: "Age",
     type: "number",
     placeholder: "e.g. 55",
+    required: true,
   },
   {
     name: "sex",
     label: "Sex (0 = Female, 1 = Male)",
     type: "number",
-    placeholder: "e.g. 1",
+    placeholder: "0 or 1",
+    required: true,
   },
   {
     name: "cp",
     label: "Chest Pain Type (0–3)",
     type: "number",
-    placeholder: "e.g. 2",
+    placeholder: "0-3",
+    required: true,
   },
   {
     name: "trestbps",
     label: "Resting Blood Pressure (mm Hg)",
     type: "number",
-    placeholder: "e.g. 130",
+    placeholder: "e.g. 120",
+    required: true,
   },
   {
     name: "chol",
     label: "Serum Cholesterol (mg/dl)",
     type: "number",
-    placeholder: "e.g. 240",
+    placeholder: "e.g. 200",
+    required: true,
   },
   {
     name: "fbs",
-    label: "Fasting Blood Sugar > 120 mg/dl (1 = True, 0 = False)",
+    label: "Fasting Blood Sugar > 120 mg/dl (0 = False, 1 = True)",
     type: "number",
-    placeholder: "e.g. 0",
+    placeholder: "0 or 1",
+    required: true,
   },
   {
     name: "restecg",
     label: "Resting ECG Results (0–2)",
     type: "number",
-    placeholder: "e.g. 1",
+    placeholder: "0-2",
+    required: true,
   },
   {
     name: "thalach",
     label: "Maximum Heart Rate Achieved",
     type: "number",
     placeholder: "e.g. 150",
+    required: true,
   },
   {
     name: "exang",
-    label: "Exercise Induced Angina (1 = Yes, 0 = No)",
+    label: "Exercise Induced Angina (0 = No, 1 = Yes)",
     type: "number",
-    placeholder: "e.g. 0",
+    placeholder: "0 or 1",
+    required: true,
   },
   {
     name: "oldpeak",
     label: "ST Depression Induced by Exercise",
     type: "number",
     placeholder: "e.g. 1.5",
+    required: true,
   },
   {
     name: "slope",
-    label: "Slope of Peak Exercise ST Segment (0–2)",
+    label: "Peak Exercise ST Segment (0–2)",
     type: "number",
-    placeholder: "e.g. 1",
+    placeholder: "0-2",
+    required: true,
   },
   {
     name: "ca",
     label: "Number of Major Vessels (0–3)",
     type: "number",
-    placeholder: "e.g. 0",
+    placeholder: "0-3",
+    required: true,
   },
   {
     name: "thal",
-    label: "Thalassemia (1 = Normal, 2 = Fixed, 3 = Reversible)",
+    label: "Thalassemia (0–3)",
     type: "number",
-    placeholder: "e.g. 2",
+    placeholder: "0-3",
+    required: true,
   },
 ];
-
 
 // ======================
 // PAGE COMPONENT
@@ -106,12 +118,30 @@ const Heart = () => {
     setError(null);
     setResult(null);
 
+    // Debug: Log form data before sending
+    console.log("🫀 Frontend DEBUG: Form data being sent:", formData);
+    console.log("🫀 Frontend DEBUG: Form data keys:", Object.keys(formData));
+    console.log("🫀 Frontend DEBUG: Number of fields:", Object.keys(formData).length);
+
+    // Validate all required fields are present
+    const requiredFields = ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach', 'exang', 'oldpeak', 'slope', 'ca', 'thal'];
+    const missingFields = requiredFields.filter(field => !formData[field] || formData[field] === '');
+    
+    if (missingFields.length > 0) {
+      console.error("🫀 Frontend ERROR: Missing fields:", missingFields);
+      setError(`Please fill all required fields. Missing: ${missingFields.join(', ')}`);
+      setLoading(false);
+      return;
+    }
+
     try {
       const response = await predictHeart(formData);
       setResult(response.data);
+      console.log("🫀 Frontend DEBUG: API response:", response.data);
     } catch (err) {
-      setError("Something went wrong. Please try again.");
-      console.error(err);
+      console.error("🫀 Frontend ERROR:", err);
+      console.error("🫀 Frontend ERROR response:", err.response?.data);
+      setError(err.response?.data?.detail || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }

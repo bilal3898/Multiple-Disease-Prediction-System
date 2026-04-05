@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 # Import configuration
-from backend.src.config.settings import settings
+from src.config.settings import settings
 
 # Import central API router
 from src.api.router import api_router
