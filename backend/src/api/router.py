@@ -15,6 +15,7 @@ from src.api.routes.stroke import router as stroke_router
 from src.api.routes.all_predict import router as combined_router
 from src.api.routes.history import router as history_router
 from src.api.routes.contact import router as contact_router
+from src.api.routes.upload import router as upload_router
 
 
 # ======================
@@ -31,3 +32,4 @@ api_router.include_router(stroke_router)
 api_router.include_router(combined_router)
 api_router.include_router(history_router)
 api_router.include_router(contact_router)
+api_router.include_router(upload_router)

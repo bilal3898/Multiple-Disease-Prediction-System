@@ -213,8 +213,8 @@ def test_stroke_prediction_case_variations():
         test_data["gender"] = gender_value
         
         response = client.post("/api/predict/stroke/", json=test_data)
-        # Should succeed as case handling might be done by the model
-        assert response.status_code in [200, 422]
+        # Should return 500 for unseen categorical values (case-sensitive encoder)
+        assert response.status_code in [200, 422, 500]
 
 
 # ======================

@@ -236,7 +236,7 @@ const Contact = () => {
                   </a>
                   
                   <a 
-                    href="https://www.instagram.com/bilal_pasha" 
+                    href="https://www.instagram.com/bilal__pashaa" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 p-3 bg-pink-50 rounded-lg hover:bg-pink-100 transition-colors"
@@ -246,7 +246,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium text-gray-800">Instagram</p>
-                      <p className="text-sm text-gray-600">@bilal_pasha</p>
+                      <p className="text-sm text-gray-600">@bilal__pashaa</p>
                     </div>
                   </a>
                   

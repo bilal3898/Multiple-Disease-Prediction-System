@@ -12,6 +12,7 @@ import {
   TrendingUp,
   ArrowRight,
   CheckCircle,
+  Upload,
 } from "lucide-react";
 
 const Home = () => {
@@ -98,6 +99,13 @@ const Home = () => {
               >
                 Start Prediction
                 <ArrowRight size={20} />
+              </button>
+              <button
+                onClick={() => navigate("/upload")}
+                className="btn-secondary flex items-center gap-2"
+              >
+                <Upload size={20} />
+                Upload File/Image
               </button>
               <button
                 onClick={() => navigate("/about")}

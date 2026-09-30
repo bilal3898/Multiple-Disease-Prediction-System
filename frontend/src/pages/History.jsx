@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { HeartPulse, Calendar, Filter, Download, Trash2, Search, AlertCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import { deletePrediction, getPredictionHistory } from "../services/api";
 
 const History = () => {
   const [predictions, setPredictions] = useState([]);
@@ -9,65 +10,35 @@ const History = () => {
   const [filterDisease, setFilterDisease] = useState('all');
   const [filterDate, setFilterDate] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  // Mock data - in real app, this would come from API
   useEffect(() => {
-    const mockPredictions = [
-      {
-        id: 1,
-        disease: 'Heart Disease',
-        prediction: 'Negative',
-        probability: 0.15,
-        risk_level: 'Low',
-        date: '2024-01-15',
-        time: '10:30 AM',
-        symptoms: 'Chest pain, shortness of breath'
-      },
-      {
-        id: 2,
-        disease: 'Diabetes',
-        prediction: 'Positive',
-        probability: 0.78,
-        risk_level: 'High',
-        date: '2024-01-14',
-        time: '2:45 PM',
-        symptoms: 'Increased thirst, frequent urination'
-      },
-      {
-        id: 3,
-        disease: 'Kidney Disease',
-        prediction: 'Negative',
-        probability: 0.22,
-        risk_level: 'Low',
-        date: '2024-01-13',
-        time: '9:15 AM',
-        symptoms: 'Swelling in legs, fatigue'
-      },
-      {
-        id: 4,
-        disease: 'Liver Disease',
-        prediction: 'Negative',
-        probability: 0.35,
-        risk_level: 'Medium',
-        date: '2024-01-12',
-        time: '4:20 PM',
-        symptoms: 'Abdominal pain, yellow skin'
-      },
-      {
-        id: 5,
-        disease: 'Stroke',
-        prediction: 'Negative',
-        probability: 0.12,
-        risk_level: 'Low',
-        date: '2024-01-11',
-        time: '11:00 AM',
-        symptoms: 'Numbness in face, vision problems'
-      }
-    ];
+    const loadHistory = async () => {
+      try {
+        const response = await getPredictionHistory();
+        const records = response.data.data.map((record) => {
+          const createdAt = new Date(record.created_at);
+          const normalizedDiseaseType = record.disease_type.toLowerCase().replace(/ disease$/, '');
+          const disease = `${normalizedDiseaseType.charAt(0).toUpperCase()}${normalizedDiseaseType.slice(1)} Disease`;
 
-    setPredictions(mockPredictions);
-    setFilteredPredictions(mockPredictions);
-    setLoading(false);
+          return {
+            ...record,
+            disease,
+            route: normalizedDiseaseType,
+            date: createdAt.toLocaleDateString(),
+            time: createdAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            symptoms: 'Clinical data submitted for prediction'
+          };
+        });
+        setPredictions(records);
+      } catch (requestError) {
+        setError('Unable to load prediction history. Make sure the backend is running.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadHistory();
   }, []);
 
   // Apply filters
@@ -127,9 +98,14 @@ const History = () => {
     return icons[disease] || '🏥';
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this prediction record?')) {
-      setPredictions(predictions.filter(p => p.id !== id));
+      try {
+        await deletePrediction(id);
+        setPredictions((currentPredictions) => currentPredictions.filter((prediction) => prediction.id !== id));
+      } catch (requestError) {
+        setError('Unable to delete this prediction record. Please try again.');
+      }
     }
   };
 
@@ -228,6 +204,11 @@ const History = () => {
       {/* Predictions List */}
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-6">
+          {error && (
+            <div className="mb-6 rounded-lg bg-red-50 p-4 text-red-700">
+              {error}
+            </div>
+          )}
           {filteredPredictions.length === 0 ? (
             <div className="glass-card p-12 text-center">
               <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
@@ -299,7 +280,7 @@ const History = () => {
 
                   <div className="mt-4 pt-4 border-t border-gray-200">
                     <Link
-                      to={`/${prediction.disease.toLowerCase().replace(' disease', '')}`}
+                      to={`/${prediction.route}`}
                       className="text-purple-600 hover:text-purple-700 text-sm font-medium"
                     >
                       Retest →

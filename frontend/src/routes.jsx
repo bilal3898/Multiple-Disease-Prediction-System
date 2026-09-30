@@ -12,6 +12,7 @@ import CombinedPrediction from "./pages/CombinedPrediction";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import History from "./pages/History";
+import FileUploadPage from "./pages/FileUploadPage";
 
 const AppRoutes = () => {
   return (
@@ -23,6 +24,7 @@ const AppRoutes = () => {
       <Route path="/liver" element={<Liver />} />
       <Route path="/stroke" element={<Stroke />} />
       <Route path="/predict/all" element={<CombinedPrediction />} />
+      <Route path="/upload" element={<FileUploadPage />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/history" element={<History />} />
